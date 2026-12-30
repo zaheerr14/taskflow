@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanban Board</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="header-inner">
+            <h1 class="app-title">DETRO</h1>
+
+            <form class="add-task-form" action="#" novalidate>
+                <label class="sr-only" for="task-title">Task title</label>
+                <input
+                    id="task-title"
+                    class="task-input"
+                    type="text"
+                    name="title"
+                    placeholder="Add a new task..."
+                    autocomplete="off"
+                >
+
+                <label class="sr-only" for="task-priority">Priority</label>
+                <select id="task-priority" class="task-select" name="priority">
+                    <option value="low">Low</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="high">High</option>
+                </select>
+
+                <button class="add-task-btn" type="submit">Add task</button>
+            </form>
+        </div>
+    </header>
+
+    <main class="board-container">
+        <section class="board" aria-label="Task board">
+            <div class="column" data-status="todo">
+                <header class="column-header">
+                    <h2 class="column-title">
+                        <span class="status-dot status-todo" aria-hidden="true"></span>
+                        To Do
+                        <span class="task-count">(0)</span>
+                    </h2>
+                </header>
+
+                <div class="task-list"></div>
+            </div>
+
+            <div class="column" data-status="in-progress">
+                <header class="column-header">
+                    <h2 class="column-title">
+                        <span class="status-dot status-in-progress" aria-hidden="true"></span>
+                        In Progress
+                        <span class="task-count">(0)</span>
+                    </h2>
+                </header>
+
+                <div class="task-list"></div>
+            </div>
+
+            <div class="column" data-status="done">
+                <header class="column-header">
+                    <h2 class="column-title">
+                        <span class="status-dot status-done" aria-hidden="true"></span>
+                        Done
+                        <span class="task-count">(0)</span>
+                    </h2>
+                </header>
+
+                <div class="task-list"></div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js" defer></script>
+</body>
+</html>
